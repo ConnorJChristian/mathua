@@ -40,10 +40,8 @@ spins forward on menu open and reverse on close, the sun-moon on theme toggle �
 rarely fires on touch screens. Those pass `isAnimated={false}` and call `startAnimation` through
 a ref, guarded on `prefers-reduced-motion`.
 
-`test/iconAuthority.test.ts` enforces the surface, and `lucide-react`, `motion/react` and
-`framer-motion` are no longer dependencies. The hand-written `compass.tsx` and `sun-moon.tsx`
-were deleted: they were a third icon system built on `motion`, and removing that dependency made
-**every route's bundle smaller** while adding animation to nineteen icons.
+`test/iconAuthority.test.ts` enforces the surface and forbids importing `lucide-react`,
+`motion/react` or `framer-motion` directly.
 
 ### Typography that is not emoji
 
@@ -54,15 +52,10 @@ These are deliberate and allowed: arrows (`→ ← ↑ ↓ ↔ ⇒ ⇔ ⟶ ⟹`)
 some of them — `⌈`/`⌉` especially — appear inside generated mathematics where "clearing an
 emoji" would corrupt a set.
 
-**Circled letters are not in that list, and they were removed from the corpus on 2026-10-15.**
-OpenStax wrote a two-part example as `ⓐ … ⓑ …` and the ingester copied the codepoint straight
-through: 2340 of them across 72 lessons, in example text and inside figure captions. At lesson size
-`ⓐ` is an `a` inside a circle, which is what `@` is, so a reader sees a stray email sign in front
-of a sentence. No theme font carries the codepoint, so the browser substitutes a face at a
-different size and baseline — the same objection as an emoji. And the corpus already spelled the
-parts out in prose: `part (a)` appears 22 times next to a marker that still said `ⓐ`. They are now
-`(a)` … `(e)`, and rule 17 of `scripts/audit_lessons.py` fails on any enclosed-alphanumeric glyph
-in lesson text.
+**Circled letters (`ⓐ`, `ⓑ` …) are not in that list either.** Write parts as `(a)` … `(e)`.
+At lesson size `ⓐ` reads as a stray `@`, and no theme font carries the codepoint. Rule 17 of
+`scripts/audit_lessons.py` fails on any enclosed-alphanumeric glyph in lesson text; the history
+is in `docs/figure-reclaim.md`.
 
 ### How it is checked
 
@@ -72,7 +65,7 @@ fixtures are written as escape sequences — because a guard that reads nothing 
 and one that flags its own fixtures gets deleted rather than fixed.
 ---
 
-## 2. Sections 2 through 5 were removed and the numbers were not reused
+## Numbering: sections 2 through 5 were removed and the numbers were not reused
 
 The rules below are numbered 1, 6 and 7. Sections 2 through 5 existed once and were removed.
 Their numbers were left alone on purpose, so that a rule cited as "AGENTS.md §6" in a review or
@@ -102,17 +95,9 @@ instead of naming the Kahn bug that caused it is not more readable, it is less u
 
 `scripts/check_ste.py` enforces the first tier. It is a **derived structural subset, not
 ASD-STE100 conformance**, and must never be described as conformance — the upstream skill says of
-itself that it "does not certify compliance with ASD-STE100". Two reasons it is a
-reimplementation rather than a vendored call:
-
-- **Licensing.** MIT covers that skill's own text. The ASD-STE100 *dictionary* is ASD's property
-  and is explicitly not MIT. Copying the word list into this repo would put ASD's dictionary in
-  our tree.
-- **The dictionary is the wrong tool here.** A mathematics and pedagogy codebase is mostly
-  technical names — concept, learner, mastery, scheduler, prerequisite — which STE permits
-  anyway. A vocabulary gate would either nag constantly or need an allowlist wide enough to be
-  meaningless. The structural rules are the part that improves readability, and they need no
-  dictionary.
+itself that it "does not certify compliance with ASD-STE100". Why it is a reimplementation
+rather than a vendored call (ASD's dictionary licensing, and a vocabulary gate being the wrong
+tool here) is recorded in its module docstring.
 
 Moving a document between tiers is a decision to record here, not one to make silently.
 
